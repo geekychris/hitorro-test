@@ -57,3 +57,7 @@ surefire-reports/
 
 # Test output directories
 testoutput/
+
+# Local secrets
+.env
+*.local.properties

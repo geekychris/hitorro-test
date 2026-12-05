@@ -50,6 +50,9 @@ import java.util.HashMap;
         description = "Test SSH secure utility library.")
 public class SshUtilTest extends EnhancedTestCase {
 
+    /** Environment variable holding the SSH test user's password. */
+    static final String PASSWORD_ENV = "HITORRO_SSH_TEST_PASSWORD";
+
     private String PROPERTY_KEY_ROOT = this.getClass().getName();
     private JsonNode _testProperties;
 
@@ -78,7 +81,8 @@ public class SshUtilTest extends EnhancedTestCase {
 
 
         _user = _userKey.apply(_testProperties);
-        _password = _passwordKey.apply(_testProperties);
+        /*   password comes from the environment only; no fallback.   */
+        _password = System.getenv(PASSWORD_ENV);
         _host = _hostKey.apply(_testProperties);
         _port = _portKey.apply(_testProperties);
         _trust = _trustKey.apply(_testProperties);
@@ -94,6 +98,15 @@ public class SshUtilTest extends EnhancedTestCase {
     }
 
 
+    /** True when the SSH password is not supplied; the SSH tests then skip. */
+    private boolean skipWithoutPassword() {
+        if (_password == null || _password.isEmpty()) {
+            System.out.println("SKIPPED " + getName() + ": " + PASSWORD_ENV + " is not set");
+            return true;
+        }
+        return false;
+    }
+
     protected void tearDown() throws Exception {
         super.tearDown();
         reloadConfig();
@@ -101,6 +114,7 @@ public class SshUtilTest extends EnhancedTestCase {
     }
 
     public void testScpTo() {
+        if (skipWithoutPassword()) return;
         String filenotexists = "filenotexists.txt";
         String targetPathname = "/tmp";
         String sourcePathRoot = getInputFileRelative("", true).toString();
@@ -131,6 +145,7 @@ public class SshUtilTest extends EnhancedTestCase {
 
 
     public void testScpFrom() {
+        if (skipWithoutPassword()) return;
         String filenotexists = "filenotexists.txt";
         String targetPathname = getOutputFileRelative("", true).toString();
         String sourcePathRoot = "/tmp";
@@ -163,6 +178,7 @@ public class SshUtilTest extends EnhancedTestCase {
     }
 
     public void testSshExec() {
+        if (skipWithoutPassword()) return;
         String results[];
         String result;
         int exitCode;
