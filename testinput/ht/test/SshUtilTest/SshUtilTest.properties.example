@@ -1,0 +1,8 @@
+# Copy the settings you need into SshUtilTest.properties (host/user/port/trust).
+# The password is NOT read from this file: export it in the environment instead.
+#   export HITORRO_SSH_TEST_PASSWORD=<your-ssh-test-password>
+ht.test.test.sshutiltest.host: <ssh-host>
+ht.test.test.sshutiltest.user: <ssh-user>
+ht.test.test.sshutiltest.password:
+ht.test.test.sshutiltest.port: 22
+ht.test.test.sshutiltest.trust: true

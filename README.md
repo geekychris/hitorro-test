@@ -186,3 +186,9 @@ Tests are organized by the module/subsystem they test:
 ## License
 
 [Add appropriate license information]
+
+## SSH test credentials
+
+`SshUtilTest` reads the SSH password from the `HITORRO_SSH_TEST_PASSWORD` environment
+variable (no default). When it is unset the SSH tests skip. Never put the password in
+`SshUtilTest.properties`; see `SshUtilTest.properties.example` for the placeholders.
